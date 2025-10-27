@@ -1,0 +1,41 @@
+{% extends 'enseignement/base.html' %}
+
+{% block title %}Cahier de Texte - {{ cours.intitule }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Cahier de Texte - {{ cours.intitule }}</h1>
+    <div>
+        <a href="{% url 'ajouter_contenu' cours.id %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Ajouter du contenu
+        </a>
+        <a href="{% url 'liste_cours' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Retour
+        </a>
+    </div>
+</div>
+
+<div class="cahier-container">
+    {% for cahier in cahiers %}
+    <div class="cahier-card">
+        <div class="cahier-header">
+            <h3>{{ cahier.titre }}</h3>
+            <span class="cahier-date">{{ cahier.date_creation|date:"d/m/Y H:i" }}</span>
+        </div>
+        <div class="cahier-content">
+            {{ cahier.contenu|linebreaks }}
+        </div>
+        <div class="cahier-footer">
+            <small>Dernière modification: {{ cahier.date_modification|date:"d/m/Y H:i" }}</small>
+        </div>
+    </div>
+    {% empty %}
+    <div class="empty-state">
+        <i class="fas fa-book fa-3x"></i>
+        <h3>Aucun contenu dans le cahier de texte</h3>
+        <p>Commencez par ajouter votre premier contenu pédagogique</p>
+        <a href="{% url 'ajouter_contenu' cours.id %}" class="btn btn-primary">Ajouter du contenu</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

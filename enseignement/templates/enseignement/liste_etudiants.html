@@ -1,0 +1,40 @@
+{% extends 'enseignement/base.html' %}
+
+{% block title %}Liste des Étudiants - EduManage{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Liste des Étudiants</h1>
+    <a href="{% url 'ajouter_etudiant' %}" class="btn btn-primary">
+        <i class="fas fa-user-plus"></i> Ajouter un étudiant
+    </a>
+</div>
+
+<div class="students-container">
+    <div class="students-grid">
+        {% for etudiant in etudiants %}
+        <div class="student-card">
+            <div class="student-header">
+                <h3>{{ etudiant.prenom }} {{ etudiant.nom }}</h3>
+                <span class="student-status status-{{ etudiant.statut }}">
+                    {{ etudiant.statut|title }}
+                </span>
+            </div>
+            <div class="student-info">
+                <p><strong>Matricule:</strong> {{ etudiant.matricule }}</p>
+                <p><strong>Email:</strong> {{ etudiant.email }}</p>
+                <p><strong>Téléphone:</strong> {{ etudiant.telephone }}</p>
+                <p><strong>Date de naissance:</strong> {{ etudiant.date_naissance }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <i class="fas fa-users fa-3x"></i>
+            <h3>Aucun étudiant enregistré</h3>
+            <p>Commencez par ajouter votre premier étudiant</p>
+            <a href="{% url 'ajouter_etudiant' %}" class="btn btn-primary">Ajouter un étudiant</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

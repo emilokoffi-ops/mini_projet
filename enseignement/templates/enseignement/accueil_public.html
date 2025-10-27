@@ -1,0 +1,39 @@
+{% extends 'enseignement/base.html' %}
+
+{% block title %}Bienvenue - EduManage{% endblock %}
+
+{% block content %}
+<div class="public-welcome">
+    <div class="welcome-section">
+        <h1>Bienvenue sur EduManage</h1>
+        <p class="subtitle">Plateforme de gestion des appels et cahiers de texte</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-clipboard-check fa-3x"></i>
+                <h3>Gestion des Appels</h3>
+                <p>Enregistrez facilement les présences de vos étudiants</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-book fa-3x"></i>
+                <h3>Cahier de Texte</h3>
+                <p>Organisez vos contenus pédagogiques</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-users fa-3x"></i>
+                <h3>Gestion des Étudiants</h3>
+                <p>Suivez le parcours de vos étudiants</p>
+            </div>
+        </div>
+        
+        <div class="auth-buttons">
+            <a href="{% url 'login' %}" class="btn btn-primary btn-large">
+                <i class="fas fa-sign-in-alt"></i> Se connecter
+            </a>
+            <p class="login-note">Connectez-vous pour accéder à toutes les fonctionnalités</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

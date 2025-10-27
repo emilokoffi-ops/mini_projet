@@ -1,0 +1,36 @@
+{% extends 'enseignement/base.html' %}
+
+{% block title %}Connexion - EduManage{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <h1><i class="fas fa-graduation-cap"></i> EduManage</h1>
+            <p>Connectez-vous à votre compte</p>
+        </div>
+        
+        <form method="post" class="login-form">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="username" class="form-label">Nom d'utilisateur</label>
+                <input type="text" name="username" id="username" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password" class="form-label">Mot de passe</label>
+                <input type="password" name="password" id="password" class="form-control" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block">
+                <i class="fas fa-sign-in-alt"></i> Se connecter
+            </button>
+        </form>
+        
+        <div class="login-footer">
+            <p>Plateforme de gestion des appels et cahiers de texte</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

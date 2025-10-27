@@ -1,0 +1,44 @@
+{% extends 'enseignement/base.html' %}
+
+{% block title %}Appel - {{ cours.intitule }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Appel - {{ cours.intitule }}</h1>
+    <a href="{% url 'liste_cours' %}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Retour
+    </a>
+</div>
+
+<div class="attendance-container">
+    <form method="post" class="attendance-form">
+        {% csrf_token %}
+        <div class="attendance-header">
+            <h3>Liste des étudiants inscrits</h3>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> Enregistrer l'appel
+            </button>
+        </div>
+        
+        <div class="students-list">
+            {% for etudiant in etudiants %}
+            <div class="student-item">
+                <label class="checkbox-container">
+                    <input type="checkbox" name="etudiant_{{ etudiant.id }}" checked>
+                    <span class="checkmark"></span>
+                    <div class="student-info">
+                        <strong>{{ etudiant.prenom }} {{ etudiant.nom }}</strong>
+                        <span class="matricule">{{ etudiant.matricule }}</span>
+                    </div>
+                </label>
+            </div>
+            {% empty %}
+            <div class="empty-state">
+                <i class="fas fa-users fa-3x"></i>
+                <p>Aucun étudiant inscrit à ce cours</p>
+            </div>
+            {% endfor %}
+        </div>
+    </form>
+</div>
+{% endblock %}

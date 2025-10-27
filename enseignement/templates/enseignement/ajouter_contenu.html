@@ -1,0 +1,38 @@
+{% extends 'enseignement/base.html' %}
+
+{% block title %}Ajouter du Contenu - {{ cours.intitule }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Ajouter du Contenu - {{ cours.intitule }}</h1>
+    <a href="{% url 'cahier_texte' cours.id %}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Retour
+    </a>
+</div>
+
+<div class="form-container">
+    <form method="post" class="content-form">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="{{ form.titre.id_for_label }}" class="form-label">Titre</label>
+            {{ form.titre }}
+            {% if form.titre.errors %}
+                <div class="error">{{ form.titre.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.contenu.id_for_label }}" class="form-label">Contenu</label>
+            {{ form.contenu }}
+            {% if form.contenu.errors %}
+                <div class="error">{{ form.contenu.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save"></i> Ajouter au cahier
+        </button>
+    </form>
+</div>
+{% endblock %}

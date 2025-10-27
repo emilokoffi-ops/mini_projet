@@ -1,0 +1,62 @@
+{% extends 'enseignement/base.html' %}
+
+{% block title %}Accueil - EduManage{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="welcome-section">
+        <h1>Bienvenue, {{ user.get_full_name|default:user.username }}</h1>
+        <p>Plateforme de gestion des appels et cahiers de texte</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-book"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ cours_count }}</h3>
+                <p>Cours assignés</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ etudiants_count }}</h3>
+                <p>Étudiants inscrits</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-clipboard-list"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ appels_count }}</h3>
+                <p>Appels aujourd'hui</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="quick-actions">
+        <h2>Actions Rapides</h2>
+        <div class="action-buttons">
+            <a href="{% url 'creer_cours' %}" class="action-btn">
+                <i class="fas fa-plus"></i>
+                Nouveau Cours
+            </a>
+            <a href="{% url 'ajouter_etudiant' %}" class="action-btn">
+                <i class="fas fa-user-plus"></i>
+                Ajouter Étudiant
+            </a>
+            <a href="{% url 'liste_cours' %}" class="action-btn">
+                <i class="fas fa-clipboard-check"></i>
+                Faire l'Appel
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

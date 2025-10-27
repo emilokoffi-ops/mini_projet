@@ -1,0 +1,39 @@
+{% extends 'enseignement/base.html' %}
+
+{% block title %}Mes Cours - EduManage{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Mes Cours</h1>
+    <a href="{% url 'creer_cours' %}" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Nouveau Cours
+    </a>
+</div>
+
+<div class="courses-grid">
+    {% for cours in cours %}
+    <div class="course-card">
+        <div class="course-header">
+            <h3>{{ cours.intitule }}</h3>
+            <span class="course-code">{{ cours.code }}</span>
+        </div>
+        <p class="course-description">{{ cours.description|truncatewords:20 }}</p>
+        <div class="course-actions">
+            <a href="{% url 'appel' cours.id %}" class="btn btn-sm btn-success">
+                <i class="fas fa-clipboard-check"></i> Appel
+            </a>
+            <a href="{% url 'cahier_texte' cours.id %}" class="btn btn-sm btn-info">
+                <i class="fas fa-book"></i> Cahier
+            </a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="empty-state">
+        <i class="fas fa-book-open fa-3x"></i>
+        <h3>Aucun cours assigné</h3>
+        <p>Commencez par créer votre premier cours</p>
+        <a href="{% url 'creer_cours' %}" class="btn btn-primary">Créer un cours</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
